@@ -1,4 +1,4 @@
-package com.toy.workinglog.worklog.entity;
+package com.toy.workinglog.workinglog.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,9 +14,9 @@ import java.time.LocalDate;
 
 @Getter
 @Entity
-@Table(name = "work_logs")
+@Table(name = "working_logs")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class WorkLog {
+public class WorkingLog {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,7 +40,7 @@ public class WorkLog {
     @Column(nullable = false)
     private Integer weekOfYear;
 
-    public WorkLog(Long projectId, Long userId, String title, String content, LocalDate workDate, Integer weekOfYear) {
+    public WorkingLog(Long projectId, Long userId, String title, String content, LocalDate workDate, Integer weekOfYear) {
         this.projectId = projectId;
         this.userId = userId;
         this.title = title;

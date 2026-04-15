@@ -1,4 +1,4 @@
-package com.toy.workinglog.worklog.controller;
+package com.toy.workinglog.workinglog.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,19 +19,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-class WorkLogControllerTest {
+class WorkingLogControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Test
-    void createWorkLog() throws Exception {
+    void createWorkingLog() throws Exception {
         Long userId = createUserAndReturnId();
         Long projectId = createProjectAndReturnId(userId);
 
-        mockMvc.perform(post("/api/worklogs")
+        mockMvc.perform(post("/api/workinglogs")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(createWorkLogRequest(projectId, userId)))
+                        .content(createWorkingLogRequest(projectId, userId)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.projectId").value(projectId))
@@ -43,49 +43,49 @@ class WorkLogControllerTest {
     }
 
     @Test
-    void createWorkLogWithUnknownProject() throws Exception {
+    void createWorkingLogWithUnknownProject() throws Exception {
         Long userId = createUserAndReturnId();
 
-        mockMvc.perform(post("/api/worklogs")
+        mockMvc.perform(post("/api/workinglogs")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(createWorkLogRequest(999L, userId)))
+                        .content(createWorkingLogRequest(999L, userId)))
                 .andExpect(status().isNotFound());
     }
 
     @Test
-    void getWorkLog() throws Exception {
+    void getWorkingLog() throws Exception {
         Long userId = createUserAndReturnId();
         Long projectId = createProjectAndReturnId(userId);
-        Long workLogId = createWorkLogAndReturnId(projectId, userId);
+        Long workingLogId = createWorkingLogAndReturnId(projectId, userId);
 
-        mockMvc.perform(get("/api/worklogs/{id}", workLogId))
+        mockMvc.perform(get("/api/workinglogs/{id}", workingLogId))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(workLogId))
+                .andExpect(jsonPath("$.id").value(workingLogId))
                 .andExpect(jsonPath("$.projectId").value(projectId))
                 .andExpect(jsonPath("$.userId").value(userId));
     }
 
     @Test
-    void getAllWorkLogs() throws Exception {
+    void getAllWorkingLogs() throws Exception {
         Long userId = createUserAndReturnId();
         Long projectId = createProjectAndReturnId(userId);
-        createWorkLogAndReturnId(projectId, userId);
+        createWorkingLogAndReturnId(projectId, userId);
 
-        mockMvc.perform(post("/api/worklogs")
+        mockMvc.perform(post("/api/workinglogs")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
                                   "projectId": %d,
                                   "userId": %d,
                                   "title": "Day 2",
-                                  "content": "Implemented work log CRUD",
+                                  "content": "Implemented working log CRUD",
                                   "workDate": "2026-04-16",
                                   "weekOfYear": 16
                                 }
                                 """.formatted(projectId, userId)))
                 .andExpect(status().isCreated());
 
-        mockMvc.perform(get("/api/worklogs"))
+        mockMvc.perform(get("/api/workinglogs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].title").value("Day 1"))
@@ -93,39 +93,39 @@ class WorkLogControllerTest {
     }
 
     @Test
-    void updateWorkLog() throws Exception {
+    void updateWorkingLog() throws Exception {
         Long userId = createUserAndReturnId();
         Long projectId = createProjectAndReturnId(userId);
-        Long workLogId = createWorkLogAndReturnId(projectId, userId);
+        Long workingLogId = createWorkingLogAndReturnId(projectId, userId);
 
-        mockMvc.perform(put("/api/worklogs/{id}", workLogId)
+        mockMvc.perform(put("/api/workinglogs/{id}", workingLogId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
                                   "projectId": %d,
                                   "userId": %d,
                                   "title": "Day 1 Revised",
-                                  "content": "Added tests for work log CRUD",
+                                  "content": "Added tests for working log CRUD",
                                   "workDate": "2026-04-15",
                                   "weekOfYear": 16
                                 }
                                 """.formatted(projectId, userId)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(workLogId))
+                .andExpect(jsonPath("$.id").value(workingLogId))
                 .andExpect(jsonPath("$.title").value("Day 1 Revised"))
-                .andExpect(jsonPath("$.content").value("Added tests for work log CRUD"));
+                .andExpect(jsonPath("$.content").value("Added tests for working log CRUD"));
     }
 
     @Test
-    void deleteWorkLog() throws Exception {
+    void deleteWorkingLog() throws Exception {
         Long userId = createUserAndReturnId();
         Long projectId = createProjectAndReturnId(userId);
-        Long workLogId = createWorkLogAndReturnId(projectId, userId);
+        Long workingLogId = createWorkingLogAndReturnId(projectId, userId);
 
-        mockMvc.perform(delete("/api/worklogs/{id}", workLogId))
+        mockMvc.perform(delete("/api/workinglogs/{id}", workingLogId))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/api/worklogs/{id}", workLogId))
+        mockMvc.perform(get("/api/workinglogs/{id}", workingLogId))
                 .andExpect(status().isNotFound());
     }
 
@@ -161,17 +161,17 @@ class WorkLogControllerTest {
         return extractId(result);
     }
 
-    private Long createWorkLogAndReturnId(Long projectId, Long userId) throws Exception {
-        MvcResult result = mockMvc.perform(post("/api/worklogs")
+    private Long createWorkingLogAndReturnId(Long projectId, Long userId) throws Exception {
+        MvcResult result = mockMvc.perform(post("/api/workinglogs")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(createWorkLogRequest(projectId, userId)))
+                        .content(createWorkingLogRequest(projectId, userId)))
                 .andExpect(status().isCreated())
                 .andReturn();
 
         return extractId(result);
     }
 
-    private String createWorkLogRequest(Long projectId, Long userId) {
+    private String createWorkingLogRequest(Long projectId, Long userId) {
         return """
                 {
                   "projectId": %d,

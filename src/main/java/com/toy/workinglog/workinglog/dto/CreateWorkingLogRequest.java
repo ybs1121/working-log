@@ -1,8 +1,8 @@
-package com.toy.workinglog.worklog.dto;
+package com.toy.workinglog.workinglog.dto;
 
 import java.time.LocalDate;
 
-public record UpdateWorkLogRequest(
+public record CreateWorkingLogRequest(
         Long projectId,
         Long userId,
         String title,

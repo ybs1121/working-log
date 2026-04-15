@@ -1,12 +1,12 @@
-package com.toy.workinglog.worklog.service;
+package com.toy.workinglog.workinglog.service;
 
 import com.toy.workinglog.project.repository.ProjectRepository;
 import com.toy.workinglog.user.repository.UserRepository;
-import com.toy.workinglog.worklog.dto.CreateWorkLogRequest;
-import com.toy.workinglog.worklog.dto.UpdateWorkLogRequest;
-import com.toy.workinglog.worklog.dto.WorkLogResponse;
-import com.toy.workinglog.worklog.entity.WorkLog;
-import com.toy.workinglog.worklog.repository.WorkLogRepository;
+import com.toy.workinglog.workinglog.dto.CreateWorkingLogRequest;
+import com.toy.workinglog.workinglog.dto.UpdateWorkingLogRequest;
+import com.toy.workinglog.workinglog.dto.WorkingLogResponse;
+import com.toy.workinglog.workinglog.entity.WorkingLog;
+import com.toy.workinglog.workinglog.repository.WorkingLogRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -17,17 +17,17 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class WorkLogService {
+public class WorkingLogService {
 
-    private final WorkLogRepository workLogRepository;
+    private final WorkingLogRepository workingLogRepository;
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
 
     @Transactional
-    public WorkLogResponse create(CreateWorkLogRequest request) {
+    public WorkingLogResponse create(CreateWorkingLogRequest request) {
         validateReferences(request.projectId(), request.userId());
 
-        WorkLog workLog = new WorkLog(
+        WorkingLog workingLog = new WorkingLog(
                 request.projectId(),
                 request.userId(),
                 request.title(),
@@ -35,29 +35,29 @@ public class WorkLogService {
                 request.workDate(),
                 request.weekOfYear()
         );
-        WorkLog savedWorkLog = workLogRepository.save(workLog);
-        return WorkLogResponse.from(savedWorkLog);
+        WorkingLog savedWorkingLog = workingLogRepository.save(workingLog);
+        return WorkingLogResponse.from(savedWorkingLog);
     }
 
     @Transactional(readOnly = true)
-    public WorkLogResponse get(Long id) {
-        return WorkLogResponse.from(findWorkLog(id));
+    public WorkingLogResponse get(Long id) {
+        return WorkingLogResponse.from(findWorkingLog(id));
     }
 
     @Transactional(readOnly = true)
-    public List<WorkLogResponse> getAll() {
-        return workLogRepository.findAll()
+    public List<WorkingLogResponse> getAll() {
+        return workingLogRepository.findAll()
                 .stream()
-                .map(WorkLogResponse::from)
+                .map(WorkingLogResponse::from)
                 .toList();
     }
 
     @Transactional
-    public WorkLogResponse update(Long id, UpdateWorkLogRequest request) {
+    public WorkingLogResponse update(Long id, UpdateWorkingLogRequest request) {
         validateReferences(request.projectId(), request.userId());
 
-        WorkLog workLog = findWorkLog(id);
-        workLog.update(
+        WorkingLog workingLog = findWorkingLog(id);
+        workingLog.update(
                 request.projectId(),
                 request.userId(),
                 request.title(),
@@ -65,18 +65,18 @@ public class WorkLogService {
                 request.workDate(),
                 request.weekOfYear()
         );
-        return WorkLogResponse.from(workLog);
+        return WorkingLogResponse.from(workingLog);
     }
 
     @Transactional
     public void delete(Long id) {
-        WorkLog workLog = findWorkLog(id);
-        workLogRepository.delete(workLog);
+        WorkingLog workingLog = findWorkingLog(id);
+        workingLogRepository.delete(workingLog);
     }
 
-    private WorkLog findWorkLog(Long id) {
-        return workLogRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Work log not found"));
+    private WorkingLog findWorkingLog(Long id) {
+        return workingLogRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Working log not found"));
     }
 
     private void validateReferences(Long projectId, Long userId) {

@@ -1,9 +1,9 @@
-package com.toy.workinglog.worklog.controller;
+package com.toy.workinglog.workinglog.controller;
 
-import com.toy.workinglog.worklog.dto.CreateWorkLogRequest;
-import com.toy.workinglog.worklog.dto.UpdateWorkLogRequest;
-import com.toy.workinglog.worklog.dto.WorkLogResponse;
-import com.toy.workinglog.worklog.service.WorkLogService;
+import com.toy.workinglog.workinglog.dto.CreateWorkingLogRequest;
+import com.toy.workinglog.workinglog.dto.UpdateWorkingLogRequest;
+import com.toy.workinglog.workinglog.dto.WorkingLogResponse;
+import com.toy.workinglog.workinglog.service.WorkingLogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -20,35 +20,35 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/worklogs")
-public class WorkLogController {
+@RequestMapping("/api/workinglogs")
+public class WorkingLogController {
 
-    private final WorkLogService workLogService;
+    private final WorkingLogService workingLogService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public WorkLogResponse create(@RequestBody CreateWorkLogRequest request) {
-        return workLogService.create(request);
+    public WorkingLogResponse create(@RequestBody CreateWorkingLogRequest request) {
+        return workingLogService.create(request);
     }
 
     @GetMapping("/{id}")
-    public WorkLogResponse get(@PathVariable Long id) {
-        return workLogService.get(id);
+    public WorkingLogResponse get(@PathVariable Long id) {
+        return workingLogService.get(id);
     }
 
     @GetMapping
-    public List<WorkLogResponse> getAll() {
-        return workLogService.getAll();
+    public List<WorkingLogResponse> getAll() {
+        return workingLogService.getAll();
     }
 
     @PutMapping("/{id}")
-    public WorkLogResponse update(@PathVariable Long id, @RequestBody UpdateWorkLogRequest request) {
-        return workLogService.update(id, request);
+    public WorkingLogResponse update(@PathVariable Long id, @RequestBody UpdateWorkingLogRequest request) {
+        return workingLogService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
-        workLogService.delete(id);
+        workingLogService.delete(id);
     }
 }
