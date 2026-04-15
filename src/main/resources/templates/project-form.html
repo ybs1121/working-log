@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Registration</title>
+    <style>
+        :root {
+            --panel: rgba(251, 255, 247, 0.88);
+            --ink: #23322b;
+            --muted: #63706a;
+            --line: rgba(35, 50, 43, 0.12);
+            --accent-dark: #33513b;
+            --warn: #8a4a31;
+            --shadow: 0 24px 60px rgba(42, 57, 42, 0.16);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 10%, rgba(86, 122, 95, 0.18), transparent 26%),
+                linear-gradient(145deg, #f4f8ee 0%, #dce8d7 100%);
+        }
+        .shell {
+            width: min(980px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .topbar a {
+            text-decoration: none;
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+        .panel {
+            background: var(--panel);
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2.1rem, 5vw, 3.8rem);
+            line-height: 0.96;
+        }
+        .subtitle {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+        }
+        form, .side {
+            display: grid;
+            gap: 16px;
+        }
+        label {
+            display: grid;
+            gap: 8px;
+            font-weight: 700;
+        }
+        input, textarea, select, button { font: inherit; }
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--ink);
+        }
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        button {
+            width: fit-content;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 18px;
+            background: var(--accent-dark);
+            color: #f7fff5;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .box {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .box h2 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+        }
+        .box p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .result.success { color: var(--accent-dark); }
+        .result.error { color: var(--warn); }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<main class="shell">
+    <div class="topbar">
+        <a href="/">Back to Landing</a>
+        <a href="/workinglogs/new">Go to WorkingLog Writing</a>
+    </div>
+    <section class="panel">
+        <h1>프로젝트 등록</h1>
+        <p class="subtitle">작성자를 선택하고 프로젝트 상태까지 함께 등록합니다.</p>
+
+        <div class="layout">
+            <form id="project-form">
+                <label>
+                    프로젝트 이름
+                    <input type="text" name="name" placeholder="예: Working Log" required>
+                </label>
+
+                <label>
+                    작성자
+                    <select name="authorId" id="author-select" required>
+                        <option value="">사용자를 불러오는 중...</option>
+                    </select>
+                </label>
+
+                <label>
+                    프로젝트 상태
+                    <select name="status" required>
+                        <option value="PLANNED">PLANNED</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                    </select>
+                </label>
+
+                <label>
+                    작성 타이틀
+                    <input type="text" name="title" placeholder="예: Initial Setup" required>
+                </label>
+
+                <label>
+                    작성 내용
+                    <textarea name="content" placeholder="프로젝트 설명을 입력하세요." required></textarea>
+                </label>
+
+                <button type="submit">프로젝트 등록하기</button>
+            </form>
+
+            <div class="side">
+                <div class="box">
+                    <h2>작성자 목록</h2>
+                    <p>프로젝트는 기존 유저를 작성자로 선택해야 합니다.</p>
+                    <button type="button" id="reload-users">사용자 목록 새로고침</button>
+                    <pre id="users-preview">Loading...</pre>
+                </div>
+                <div id="result" class="box result" hidden></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const form = document.getElementById('project-form');
+    const authorSelect = document.getElementById('author-select');
+    const usersPreview = document.getElementById('users-preview');
+    const result = document.getElementById('result');
+    const reloadUsersButton = document.getElementById('reload-users');
+
+    reloadUsersButton.addEventListener('click', loadUsers);
+    form.addEventListener('submit', submitProject);
+    loadUsers();
+
+    async function loadUsers() {
+        const response = await fetch('/api/users');
+        const users = await response.json();
+
+        authorSelect.innerHTML = users.length
+            ? '<option value="">작성자를 선택하세요</option>'
+            : '<option value="">먼저 유저를 등록하세요</option>';
+
+        users.forEach((user) => {
+            const option = document.createElement('option');
+            option.value = user.id;
+            option.textContent = `${user.id} - ${user.name} (${user.email})`;
+            authorSelect.appendChild(option);
+        });
+
+        usersPreview.textContent = JSON.stringify(users, null, 2);
+    }
+
+    async function submitProject(event) {
+        event.preventDefault();
+
+        const payload = {
+            name: form.name.value.trim(),
+            authorId: Number(form.authorId.value),
+            status: form.status.value,
+            title: form.title.value.trim(),
+            content: form.content.value.trim()
+        };
+
+        const response = await fetch('/api/projects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const text = await response.text();
+        result.hidden = false;
+        result.className = `box result ${response.ok ? 'success' : 'error'}`;
+        result.innerHTML = `
+            <h2>${response.ok ? '등록 성공' : '등록 실패'}</h2>
+            <pre>${text || response.statusText}</pre>
+        `;
+    }
+</script>
+</body>
+</html>

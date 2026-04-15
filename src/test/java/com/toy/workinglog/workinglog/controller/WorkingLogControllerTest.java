@@ -152,7 +152,8 @@ class WorkingLogControllerTest {
                                   "name": "Working Log",
                                   "authorId": %d,
                                   "title": "Initial Setup",
-                                  "content": "Project bootstrap and user CRUD"
+                                  "content": "Project bootstrap and user CRUD",
+                                  "status": "PLANNED"
                                 }
                                 """.formatted(userId)))
                 .andExpect(status().isCreated())

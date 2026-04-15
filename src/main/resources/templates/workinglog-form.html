@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkingLog Writing</title>
+    <style>
+        :root {
+            --panel: rgba(252, 252, 255, 0.9);
+            --ink: #252e42;
+            --muted: #667089;
+            --line: rgba(37, 46, 66, 0.12);
+            --accent-dark: #273a6b;
+            --error: #8e4141;
+            --shadow: 0 24px 60px rgba(41, 52, 86, 0.18);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 88% 12%, rgba(65, 90, 155, 0.18), transparent 24%),
+                linear-gradient(145deg, #f4f7fd 0%, #dce4f6 100%);
+        }
+        .shell {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 24px 0 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .topbar a {
+            text-decoration: none;
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2.1rem, 5vw, 3.8rem);
+            line-height: 0.96;
+        }
+        .subtitle {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            gap: 18px;
+        }
+        form {
+            display: grid;
+            gap: 16px;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        label {
+            display: grid;
+            gap: 8px;
+            font-weight: 700;
+        }
+        input, textarea, select, button { font: inherit; }
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--ink);
+        }
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+        button {
+            width: fit-content;
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 18px;
+            background: var(--accent-dark);
+            color: #f7f9ff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .side {
+            display: grid;
+            gap: 16px;
+        }
+        .box {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.62);
+        }
+        .box h2 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+        .box p {
+            margin: 0 0 12px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: "Courier New", monospace;
+            font-size: 0.9rem;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .result.success { color: var(--accent-dark); }
+        .result.error { color: var(--error); }
+        @media (max-width: 920px) {
+            .layout, .two-col { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<main class="shell">
+    <div class="topbar">
+        <a href="/">Back to Landing</a>
+        <a href="/workinglogs">Go to WorkingLog List</a>
+    </div>
+    <section class="panel">
+        <h1>업무일지 작성</h1>
+        <p class="subtitle">기존 프로젝트와 유저를 선택해서 업무일지를 남깁니다.</p>
+
+        <div class="layout">
+            <form id="workinglog-form">
+                <div class="two-col">
+                    <label>
+                        프로젝트
+                        <select name="projectId" id="project-select" required>
+                            <option value="">프로젝트를 불러오는 중...</option>
+                        </select>
+                    </label>
+                    <label>
+                        사용자
+                        <select name="userId" id="user-select" required>
+                            <option value="">사용자를 불러오는 중...</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    업무일지 타이틀
+                    <input type="text" name="title" placeholder="예: Day 1" required>
+                </label>
+
+                <label>
+                    상세 내용
+                    <textarea name="content" placeholder="오늘 진행한 업무를 기록하세요." required></textarea>
+                </label>
+
+                <div class="two-col">
+                    <label>
+                        작성 일자
+                        <input type="date" name="workDate" required>
+                    </label>
+                    <label>
+                        작성 주차
+                        <input type="number" name="weekOfYear" min="1" max="53" placeholder="예: 16" required>
+                    </label>
+                </div>
+
+                <button type="submit">업무일지 저장하기</button>
+            </form>
+
+            <div class="side">
+                <div class="box">
+                    <h2>참조 데이터</h2>
+                    <p>업무일지는 기존 사용자와 프로젝트가 있어야 작성할 수 있습니다.</p>
+                    <div class="actions">
+                        <button type="button" id="reload-projects">프로젝트 새로고침</button>
+                        <button type="button" id="reload-users">사용자 새로고침</button>
+                    </div>
+                </div>
+                <div class="box">
+                    <h2>프로젝트 목록</h2>
+                    <pre id="projects-preview">Loading...</pre>
+                </div>
+                <div class="box">
+                    <h2>사용자 목록</h2>
+                    <pre id="users-preview">Loading...</pre>
+                </div>
+                <div id="result" class="box result" hidden></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const form = document.getElementById('workinglog-form');
+    const projectSelect = document.getElementById('project-select');
+    const userSelect = document.getElementById('user-select');
+    const projectsPreview = document.getElementById('projects-preview');
+    const usersPreview = document.getElementById('users-preview');
+    const result = document.getElementById('result');
+
+    document.getElementById('reload-projects').addEventListener('click', loadProjects);
+    document.getElementById('reload-users').addEventListener('click', loadUsers);
+    form.addEventListener('submit', submitWorkingLog);
+
+    const today = new Date().toISOString().slice(0, 10);
+    form.workDate.value = today;
+
+    loadProjects();
+    loadUsers();
+
+    async function loadProjects() {
+        const response = await fetch('/api/projects');
+        const projects = await response.json();
+
+        projectSelect.innerHTML = projects.length
+            ? '<option value="">프로젝트를 선택하세요</option>'
+            : '<option value="">먼저 프로젝트를 등록하세요</option>';
+
+        projects.forEach((project) => {
+            const option = document.createElement('option');
+            option.value = project.id;
+            option.textContent = `${project.id} - ${project.name} / ${project.status}`;
+            projectSelect.appendChild(option);
+        });
+
+        projectsPreview.textContent = JSON.stringify(projects, null, 2);
+    }
+
+    async function loadUsers() {
+        const response = await fetch('/api/users');
+        const users = await response.json();
+
+        userSelect.innerHTML = users.length
+            ? '<option value="">사용자를 선택하세요</option>'
+            : '<option value="">먼저 유저를 등록하세요</option>';
+
+        users.forEach((user) => {
+            const option = document.createElement('option');
+            option.value = user.id;
+            option.textContent = `${user.id} - ${user.name}`;
+            userSelect.appendChild(option);
+        });
+
+        usersPreview.textContent = JSON.stringify(users, null, 2);
+    }
+
+    async function submitWorkingLog(event) {
+        event.preventDefault();
+
+        const payload = {
+            projectId: Number(form.projectId.value),
+            userId: Number(form.userId.value),
+            title: form.title.value.trim(),
+            content: form.content.value.trim(),
+            workDate: form.workDate.value,
+            weekOfYear: Number(form.weekOfYear.value)
+        };
+
+        const response = await fetch('/api/workinglogs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const text = await response.text();
+        result.hidden = false;
+        result.className = `box result ${response.ok ? 'success' : 'error'}`;
+        result.innerHTML = `
+            <h2>${response.ok ? '작성 성공' : '작성 실패'}</h2>
+            <pre>${text || response.statusText}</pre>
+        `;
+    }
+</script>
+</body>
+</html>

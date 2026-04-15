@@ -36,7 +36,8 @@ class ProjectControllerTest {
                 .andExpect(jsonPath("$.name").value("Working Log"))
                 .andExpect(jsonPath("$.authorId").value(authorId))
                 .andExpect(jsonPath("$.title").value("Initial Setup"))
-                .andExpect(jsonPath("$.content").value("Project bootstrap and user CRUD"));
+                .andExpect(jsonPath("$.content").value("Project bootstrap and user CRUD"))
+                .andExpect(jsonPath("$.status").value("PLANNED"));
     }
 
     @Test
@@ -56,7 +57,8 @@ class ProjectControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(projectId))
                 .andExpect(jsonPath("$.authorId").value(authorId))
-                .andExpect(jsonPath("$.name").value("Working Log"));
+                .andExpect(jsonPath("$.name").value("Working Log"))
+                .andExpect(jsonPath("$.status").value("PLANNED"));
     }
 
     @Test
@@ -71,7 +73,8 @@ class ProjectControllerTest {
                                   "name": "API Server",
                                   "authorId": %d,
                                   "title": "Second Milestone",
-                                  "content": "Project CRUD completed"
+                                  "content": "Project CRUD completed",
+                                  "status": "IN_PROGRESS"
                                 }
                                 """.formatted(authorId)))
                 .andExpect(status().isCreated());
@@ -80,7 +83,9 @@ class ProjectControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].name").value("Working Log"))
-                .andExpect(jsonPath("$[1].name").value("API Server"));
+                .andExpect(jsonPath("$[0].status").value("PLANNED"))
+                .andExpect(jsonPath("$[1].name").value("API Server"))
+                .andExpect(jsonPath("$[1].status").value("IN_PROGRESS"));
     }
 
     @Test
@@ -95,14 +100,16 @@ class ProjectControllerTest {
                                   "name": "Working Log V2",
                                   "authorId": %d,
                                   "title": "Refined Scope",
-                                  "content": "Added project CRUD"
+                                  "content": "Added project CRUD",
+                                  "status": "COMPLETED"
                                 }
                                 """.formatted(authorId)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(projectId))
                 .andExpect(jsonPath("$.name").value("Working Log V2"))
                 .andExpect(jsonPath("$.title").value("Refined Scope"))
-                .andExpect(jsonPath("$.content").value("Added project CRUD"));
+                .andExpect(jsonPath("$.content").value("Added project CRUD"))
+                .andExpect(jsonPath("$.status").value("COMPLETED"));
     }
 
     @Test
@@ -148,7 +155,8 @@ class ProjectControllerTest {
                   "name": "Working Log",
                   "authorId": %d,
                   "title": "Initial Setup",
-                  "content": "Project bootstrap and user CRUD"
+                  "content": "Project bootstrap and user CRUD",
+                  "status": "PLANNED"
                 }
                 """.formatted(authorId);
     }

@@ -5,6 +5,7 @@ import com.toy.workinglog.user.dto.UpdateUserRequest;
 import com.toy.workinglog.user.dto.UserResponse;
 import com.toy.workinglog.user.entity.User;
 import com.toy.workinglog.user.repository.UserRepository;
+import com.toy.workinglog.workinglog.repository.WorkingLogRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,7 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final WorkingLogRepository workingLogRepository;
 
     @Transactional
     public UserResponse create(CreateUserRequest request) {
@@ -58,6 +60,11 @@ public class UserService {
     @Transactional
     public void delete(Long id) {
         User user = findUser(id);
+
+        if (workingLogRepository.existsByUserId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "User has working logs");
+        }
+
         userRepository.delete(user);
     }
 

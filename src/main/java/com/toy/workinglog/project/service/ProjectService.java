@@ -29,7 +29,8 @@ public class ProjectService {
                 request.name(),
                 request.authorId(),
                 request.title(),
-                request.content()
+                request.content(),
+                request.status()
         );
         Project savedProject = projectRepository.save(project);
         return ProjectResponse.from(savedProject);
@@ -57,7 +58,8 @@ public class ProjectService {
                 request.name(),
                 request.authorId(),
                 request.title(),
-                request.content()
+                request.content(),
+                request.status()
         );
         return ProjectResponse.from(project);
     }

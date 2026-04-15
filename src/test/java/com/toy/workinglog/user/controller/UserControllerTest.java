@@ -141,6 +141,20 @@ class UserControllerTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void deleteUserWithWorkingLogs() throws Exception {
+        Long userId = createUserAndReturnId(CREATE_ALICE_REQUEST);
+        Long projectId = createProjectAndReturnId(userId);
+        createWorkingLog(projectId, userId);
+
+        mockMvc.perform(delete("/api/users/{id}", userId))
+                .andExpect(status().isConflict());
+
+        mockMvc.perform(get("/api/users/{id}", userId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(userId));
+    }
+
     private Long createUserAndReturnId(String requestBody) throws Exception {
         MvcResult result = mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -151,5 +165,41 @@ class UserControllerTest {
         String responseBody = result.getResponse().getContentAsString();
         String idValue = responseBody.replaceAll(".*\"id\":(\\d+).*", "$1");
         return Long.parseLong(idValue);
+    }
+
+    private Long createProjectAndReturnId(Long authorId) throws Exception {
+        MvcResult result = mockMvc.perform(post("/api/projects")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "name": "Working Log",
+                                  "authorId": %d,
+                                  "title": "Initial Setup",
+                                  "content": "Project bootstrap",
+                                  "status": "PLANNED"
+                                }
+                                """.formatted(authorId)))
+                .andExpect(status().isCreated())
+                .andReturn();
+
+        String responseBody = result.getResponse().getContentAsString();
+        String idValue = responseBody.replaceAll(".*\"id\":(\\d+).*", "$1");
+        return Long.parseLong(idValue);
+    }
+
+    private void createWorkingLog(Long projectId, Long userId) throws Exception {
+        mockMvc.perform(post("/api/workinglogs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "projectId": %d,
+                                  "userId": %d,
+                                  "title": "Day 1",
+                                  "content": "Created user delete safeguard",
+                                  "workDate": "2026-04-15",
+                                  "weekOfYear": 16
+                                }
+                                """.formatted(projectId, userId)))
+                .andExpect(status().isCreated());
     }
 }
