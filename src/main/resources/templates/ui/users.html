@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+    <link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<div th:replace="~{ui/fragments :: header('users')}"></div>
+<main class="page-shell">
+    <section class="page-intro">
+        <p class="eyebrow">User Management</p>
+        <h1>사용자 CRUD</h1>
+        <p class="page-copy">간단한 사용자 등록, 수정, 삭제를 서버 렌더링 화면으로 확인합니다.</p>
+    </section>
+
+    <section class="content-grid">
+        <article class="card form-card">
+            <div class="card-head">
+                <h2>사용자 입력</h2>
+                <button type="button" class="ghost-button js-reset-form">새로 입력</button>
+            </div>
+            <p class="status-message js-status-message" hidden></p>
+            <form class="entity-form js-crud-form" data-api-base="/users">
+                <input type="hidden" name="id">
+                <label>
+                    <span>이름</span>
+                    <input type="text" name="name" placeholder="홍길동" required>
+                </label>
+                <label>
+                    <span>이메일</span>
+                    <input type="email" name="email" placeholder="hong@example.com" required>
+                </label>
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">저장</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="card list-card">
+            <div class="card-head">
+                <h2>사용자 목록</h2>
+                <span class="count-pill" th:text="${#lists.size(users)} + '명'">0명</span>
+            </div>
+            <div class="entity-list">
+                <article class="entity-item" th:each="user : ${users}">
+                    <div>
+                        <h3 th:text="${user.name}">홍길동</h3>
+                        <p th:text="${user.email}">hong@example.com</p>
+                    </div>
+                    <div class="item-actions">
+                        <button
+                                type="button"
+                                class="ghost-button js-edit-item"
+                                th:attr="data-id=${user.userId},data-name=${user.name},data-email=${user.email}">
+                            수정
+                        </button>
+                        <button
+                                type="button"
+                                class="danger-button js-delete-item"
+                                th:attr="data-delete-url='/users/' + ${user.userId}">
+                            삭제
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </article>
+    </section>
+</main>
+<script src="/ui/crud.js"></script>
+</body>
+</html>

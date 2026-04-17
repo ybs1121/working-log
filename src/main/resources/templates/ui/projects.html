@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<div th:replace="~{ui/fragments :: header('projects')}"></div>
+<main class="page-shell">
+    <section class="page-intro">
+        <p class="eyebrow">Project Management</p>
+        <h1>프로젝트 CRUD</h1>
+        <p class="page-copy">상태값과 기간을 포함한 프로젝트 정보를 한 화면에서 관리합니다.</p>
+    </section>
+
+    <section class="content-grid">
+        <article class="card form-card">
+            <div class="card-head">
+                <h2>프로젝트 입력</h2>
+                <button type="button" class="ghost-button js-reset-form">새로 입력</button>
+            </div>
+            <p class="status-message js-status-message" hidden></p>
+            <form class="entity-form js-crud-form" data-api-base="/projects" data-create-omit="status">
+                <input type="hidden" name="id">
+                <label>
+                    <span>이름</span>
+                    <input type="text" name="name" placeholder="업무 자동화" required>
+                </label>
+                <label>
+                    <span>설명</span>
+                    <textarea name="description" rows="4" placeholder="프로젝트 설명" required></textarea>
+                </label>
+                <label>
+                    <span>상태 (수정 시 반영)</span>
+                    <select name="status">
+                        <option value="WAITING">WAITING</option>
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="ENDED">ENDED</option>
+                    </select>
+                </label>
+                <div class="date-grid">
+                    <label>
+                        <span>시작일</span>
+                        <input type="date" name="startAt" required>
+                    </label>
+                    <label>
+                        <span>종료일</span>
+                        <input type="date" name="endAt" required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">저장</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="card list-card">
+            <div class="card-head">
+                <h2>프로젝트 목록</h2>
+                <span class="count-pill" th:text="${#lists.size(projects)} + '건'">0건</span>
+            </div>
+            <div class="entity-list">
+                <article class="entity-item" th:each="project : ${projects}">
+                    <div>
+                        <h3 th:text="${project.name}">프로젝트명</h3>
+                        <p th:text="${project.description}">설명</p>
+                        <div class="meta-row">
+                            <span class="state-pill" th:text="${project.status}">WAITING</span>
+                            <span th:text="${project.startAt} + ' ~ ' + ${project.endAt}">2026-04-01 ~ 2026-04-30</span>
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        <button
+                                type="button"
+                                class="ghost-button js-edit-item"
+                                th:attr="data-id=${project.projectId},data-name=${project.name},data-description=${project.description},data-status=${project.status},data-start-at=${project.startAt},data-end-at=${project.endAt}">
+                            수정
+                        </button>
+                        <button
+                                type="button"
+                                class="danger-button js-delete-item"
+                                th:attr="data-delete-url='/projects/' + ${project.projectId}">
+                            삭제
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </article>
+    </section>
+</main>
+<script src="/ui/crud.js"></script>
+</body>
+</html>
