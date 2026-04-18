@@ -10,6 +10,8 @@ public record ProjectCreateRequest(
         String name,
         @NotBlank(message = "프로젝트 설명은 필수입니다.")
         String description,
+        @NotNull(message = "조직 ID는 필수입니다.")
+        Long orgId,
         @NotNull(message = "프로젝트 시작일은 필수입니다.")
         LocalDate startAt,
         @NotNull(message = "프로젝트 종료일은 필수입니다.")

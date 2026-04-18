@@ -51,9 +51,12 @@
 - controller는 요청/응답 처리만 담당한다
 - service는 유스케이스와 흐름을 담당한다
 - entity를 API 응답으로 직접 반환하지 않는다
+- 프론트 변경은 사용자가 명시적으로 요청한 경우에만 진행한다
 - 문서에 없는 정책은 임의로 추가하지 않는다
-- 필요한 정책이 비어 있으면 TODO 또는 결정 필요 항목으로 남긴다
+- 정책이 모호하거나 비어 있으면 먼저 사용자에게 확인한다
+- 사용자가 정책을 미정으로 두면 TODO 또는 결정 필요 항목으로 남긴다
 - 사용자가 요청한 기능 중 정책 미정으로 제외되는 부분은 TODO로 남겨 누락 범위를 추적 가능하게 한다
+- 단순 CRUD가 아니면 먼저 계획을 작성하고 사용자 확인 후 구현한다
 
 ## 6. 참고 문서
 작업 전 아래 문서를 확인한다.
@@ -61,6 +64,7 @@
 - README.md
 - docs/project-structure.md
 - docs/domain-rules.md
+- docs/domain/*.md
 - docs/known-pitfalls.md
 - docs/api-policy.md
 - AGENTS.md

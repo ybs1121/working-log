@@ -20,6 +20,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class WorkLogService {
 
+    private static final String SYSTEM_ACTOR = "SYSTEM";
+
     private final WorkLogRepository workLogRepository;
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
@@ -30,7 +32,7 @@ public class WorkLogService {
         getWritableProject(request.projectId());
 
         WorkLog workLog = workLogRepository.save(
-                WorkLog.create(request.userId(), request.projectId(), request.workDate(), request.title(), request.content())
+                WorkLog.create(request.userId(), request.projectId(), request.workDate(), request.title(), request.content(), SYSTEM_ACTOR)
         );
 
         return WorkLogResponse.from(workLog);
@@ -54,7 +56,7 @@ public class WorkLogService {
         getActiveUser(request.userId());
         getWritableProject(request.projectId());
 
-        workLog.update(request.userId(), request.projectId(), request.workDate(), request.title(), request.content());
+        workLog.update(request.userId(), request.projectId(), request.workDate(), request.title(), request.content(), SYSTEM_ACTOR);
         return WorkLogResponse.from(workLog);
     }
 

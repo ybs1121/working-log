@@ -1,32 +1,19 @@
 # domain-rules.md
 
-## 도메인
-이 프로젝트는 아래 3개 도메인으로 구성된다.
+도메인 정책은 이제 이 문서에 직접 적지 않고 `docs/domain/` 아래에서 도메인별로 관리한다.
 
-- User
-- Project
-- WorkingLog
+## 도메인 문서
+- `docs/domain/org.md`
+- `docs/domain/user.md`
+- `docs/domain/project.md`
+- `docs/domain/worklog.md`
 
-## User
-- User는 user_id Key, 이름(name), 이메일(email), 삭제여부(del_yn)을 가진다.
-- email은 중복될 수 없다.
+## 사용 기준
+- 작업 전에 이 문서를 보고 필요한 도메인 문서로 이동한다.
+- 상태값, 삭제 정책, 생성/수정 제약은 각 도메인 문서를 기준으로 구현한다.
+- 여러 도메인에 걸친 규칙은 관련 도메인 문서에 각각 명시하고, 문서 간 표현을 맞춘다.
 
-## Project
-- Project는 project_id Key, 이름(name), 설명(description), 상태(status), 시작일(start_at), 종료일(end_at), 삭제여부(del_yn)을 가진다.
-- Project 상태는 아래 세 가지만 사용한다.
-    - WAITING
-    - ACTIVE
-    - ENDED
-- 임의의 추가 상태값은 만들지 않는다.
-- 프로젝트의 기본 설정 값은 WAITING 이다.
+## 도메인 공통정책
+- 모든 도메인은 작성일자, 작성자, 수정일자, 수정자를 가진다.
+- 작성자, 수정자는 user_id를 기준으로 하며, 만약 user_id가 나올 수 없는 경우 예를 들어서 org 등록과 같은 경우에는 SYSTEM 이라고 작성한다
 
-## WorkLog
-- WorkLog는 worklog_id Key, User, Project, 작업일(work_date), 제목(title), 내용(content)을 가진다.
-- 존재하지 않는 User로 WorkLog를 생성할 수 없다.
-- 존재하지 않는 Project로 WorkLog를 생성할 수 없다.
-- ACTIVE 상태의 Project에만 WorkLog를 생성할 수 있다.
-
-## 삭제 정책
-- User 삭제 정책은 소프트 삭제이다.
-- Project 삭제 정책은 소프트 삭제이다. 최근 2주동안 관련된 WorkingLog가 없으면 삭제할 수 있다.
-- WorkLog 삭제 정책은 하드 삭제이다.

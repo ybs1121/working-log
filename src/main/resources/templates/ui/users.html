@@ -25,6 +25,13 @@
             <form class="entity-form js-crud-form" data-api-base="/users">
                 <input type="hidden" name="id">
                 <label>
+                    <span>조직</span>
+                    <select name="orgId" required>
+                        <option value="">선택</option>
+                        <option th:each="org : ${orgs}" th:value="${org.orgId}" th:text="${org.orgNm} + ' (' + ${org.status} + ')'">플랫폼팀</option>
+                    </select>
+                </label>
+                <label>
                     <span>이름</span>
                     <input type="text" name="name" placeholder="홍길동" required>
                 </label>
@@ -48,12 +55,13 @@
                     <div>
                         <h3 th:text="${user.name}">홍길동</h3>
                         <p th:text="${user.email}">hong@example.com</p>
+                        <p th:text="'Org #' + ${user.orgId}">Org #1</p>
                     </div>
                     <div class="item-actions">
                         <button
                                 type="button"
                                 class="ghost-button js-edit-item"
-                                th:attr="data-id=${user.userId},data-name=${user.name},data-email=${user.email}">
+                                th:attr="data-id=${user.userId},data-name=${user.name},data-email=${user.email},data-org-id=${user.orgId}">
                             수정
                         </button>
                         <button

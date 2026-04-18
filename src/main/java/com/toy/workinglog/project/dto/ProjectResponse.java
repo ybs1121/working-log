@@ -9,6 +9,7 @@ public record ProjectResponse(
         Long projectId,
         String name,
         String description,
+        Long orgId,
         ProjectStatus status,
         LocalDate startAt,
         LocalDate endAt
@@ -19,6 +20,7 @@ public record ProjectResponse(
                 project.getProjectId(),
                 project.getName(),
                 project.getDescription(),
+                project.getOrg().getOrgId(),
                 project.getStatus(),
                 project.getStartAt(),
                 project.getEndAt()

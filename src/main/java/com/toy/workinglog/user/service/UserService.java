@@ -1,6 +1,8 @@
 package com.toy.workinglog.user.service;
 
 import com.toy.workinglog.common.exception.BizException;
+import com.toy.workinglog.org.entity.Org;
+import com.toy.workinglog.org.service.OrgService;
 import com.toy.workinglog.user.dto.UserCreateRequest;
 import com.toy.workinglog.user.dto.UserCreateResponse;
 import com.toy.workinglog.user.dto.UserResponse;
@@ -17,7 +19,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class UserService {
 
+    private static final String SYSTEM_ACTOR = "SYSTEM";
+
     private final UserRepository userRepository;
+    private final OrgService orgService;
 
     @Transactional
     public UserCreateResponse createUser(UserCreateRequest request) {
@@ -26,8 +31,9 @@ public class UserService {
             throw new BizException("USR00001");
         }
 
-        User user = userRepository.save(User.create(request.name(), request.email()));
-        return new UserCreateResponse(user.getUserId(), user.getName(), user.getEmail());
+        Org org = orgService.getActiveOrg(request.orgId());
+        User user = userRepository.save(User.create(request.name(), request.email(), org, SYSTEM_ACTOR));
+        return new UserCreateResponse(user.getUserId(), user.getName(), user.getEmail(), user.getOrg().getOrgId());
     }
 
     @Transactional(readOnly = true)
@@ -52,14 +58,15 @@ public class UserService {
             throw new BizException("USR00001");
         }
 
-        user.update(request.name(), request.email());
+        Org org = orgService.getActiveOrg(request.orgId());
+        user.update(request.name(), request.email(), org, SYSTEM_ACTOR);
         return UserResponse.from(user);
     }
 
     @Transactional
     public void deleteUser(Long userId) {
         User user = getActiveUser(userId);
-        user.delete();
+        user.delete(SYSTEM_ACTOR);
     }
 
     private User getActiveUser(Long userId) {

@@ -6,6 +6,7 @@
         <a class="brand" href="/ui">working-log</a>
         <nav class="topnav">
             <a th:classappend="${activePage == 'dashboard'} ? ' is-active'" href="/ui">Dashboard</a>
+            <a th:classappend="${activePage == 'orgs'} ? ' is-active'" href="/ui/orgs">Orgs</a>
             <a th:classappend="${activePage == 'users'} ? ' is-active'" href="/ui/users">Users</a>
             <a th:classappend="${activePage == 'projects'} ? ' is-active'" href="/ui/projects">Projects</a>
             <a th:classappend="${activePage == 'worklogs'} ? ' is-active'" href="/ui/worklogs">WorkLogs</a>

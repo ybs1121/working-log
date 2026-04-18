@@ -1,6 +1,8 @@
 package com.toy.workinglog.project.service;
 
 import com.toy.workinglog.common.exception.BizException;
+import com.toy.workinglog.org.entity.Org;
+import com.toy.workinglog.org.service.OrgService;
 import com.toy.workinglog.project.dto.ProjectCreateRequest;
 import com.toy.workinglog.project.dto.ProjectResponse;
 import com.toy.workinglog.project.dto.ProjectUpdateRequest;
@@ -18,13 +20,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProjectService {
 
+    private static final String SYSTEM_ACTOR = "SYSTEM";
+
     private final ProjectRepository projectRepository;
     private final WorkLogRepository workLogRepository;
+    private final OrgService orgService;
 
     @Transactional
     public ProjectResponse createProject(ProjectCreateRequest request) {
+        Org org = orgService.getActiveOrg(request.orgId());
         Project project = projectRepository.save(
-                Project.create(request.name(), request.description(), request.startAt(), request.endAt())
+                Project.create(request.name(), request.description(), request.startAt(), request.endAt(), org, SYSTEM_ACTOR)
         );
         return ProjectResponse.from(project);
     }
@@ -44,12 +50,15 @@ public class ProjectService {
     @Transactional
     public ProjectResponse updateProject(Long projectId, ProjectUpdateRequest request) {
         Project project = getActiveProject(projectId);
+        Org org = orgService.getActiveOrg(request.orgId());
         project.update(
                 request.name(),
                 request.description(),
                 request.status(),
                 request.startAt(),
-                request.endAt()
+                request.endAt(),
+                org,
+                SYSTEM_ACTOR
         );
         return ProjectResponse.from(project);
     }
@@ -63,7 +72,7 @@ public class ProjectService {
             throw new BizException("PRJ00002");
         }
 
-        project.delete();
+        project.delete(SYSTEM_ACTOR);
     }
 
     private Project getActiveProject(Long projectId) {

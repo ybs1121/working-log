@@ -17,6 +17,11 @@
 
     <section class="dashboard-stats">
         <article class="card stat-card">
+            <p class="stat-label">Orgs</p>
+            <strong th:text="${orgCount}">0</strong>
+            <span>등록된 조직 수</span>
+        </article>
+        <article class="card stat-card">
             <p class="stat-label">Users</p>
             <strong th:text="${userCount}">0</strong>
             <span>등록된 사용자 수</span>
@@ -34,6 +39,11 @@
     </section>
 
     <section class="dashboard-links">
+        <a class="card dashboard-link" href="/ui/orgs">
+            <p class="eyebrow">Org</p>
+            <h2>조직 관리</h2>
+            <p>사용자와 프로젝트의 소속 조직을 관리합니다.</p>
+        </a>
         <a class="card dashboard-link" href="/ui/users">
             <p class="eyebrow">User</p>
             <h2>사용자 관리</h2>

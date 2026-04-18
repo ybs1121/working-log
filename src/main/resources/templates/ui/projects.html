@@ -25,6 +25,13 @@
             <form class="entity-form js-crud-form" data-api-base="/projects" data-create-omit="status">
                 <input type="hidden" name="id">
                 <label>
+                    <span>조직</span>
+                    <select name="orgId" required>
+                        <option value="">선택</option>
+                        <option th:each="org : ${orgs}" th:value="${org.orgId}" th:text="${org.orgNm} + ' (' + ${org.status} + ')'">플랫폼팀</option>
+                    </select>
+                </label>
+                <label>
                     <span>이름</span>
                     <input type="text" name="name" placeholder="업무 자동화" required>
                 </label>
@@ -67,6 +74,7 @@
                         <h3 th:text="${project.name}">프로젝트명</h3>
                         <p th:text="${project.description}">설명</p>
                         <div class="meta-row">
+                            <span th:text="'Org #' + ${project.orgId}">Org #1</span>
                             <span class="state-pill" th:text="${project.status}">WAITING</span>
                             <span th:text="${project.startAt} + ' ~ ' + ${project.endAt}">2026-04-01 ~ 2026-04-30</span>
                         </div>
@@ -75,7 +83,7 @@
                         <button
                                 type="button"
                                 class="ghost-button js-edit-item"
-                                th:attr="data-id=${project.projectId},data-name=${project.name},data-description=${project.description},data-status=${project.status},data-start-at=${project.startAt},data-end-at=${project.endAt}">
+                                th:attr="data-id=${project.projectId},data-name=${project.name},data-description=${project.description},data-org-id=${project.orgId},data-status=${project.status},data-start-at=${project.startAt},data-end-at=${project.endAt}">
                             수정
                         </button>
                         <button
