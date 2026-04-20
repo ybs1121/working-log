@@ -7,6 +7,7 @@
 - `docs/domain/user.md`
 - `docs/domain/project.md`
 - `docs/domain/worklog.md`
+- `docs/domain/salary.md`
 
 ## 사용 기준
 - 작업 전에 이 문서를 보고 필요한 도메인 문서로 이동한다.
@@ -16,4 +17,3 @@
 ## 도메인 공통정책
 - 모든 도메인은 작성일자, 작성자, 수정일자, 수정자를 가진다.
 - 작성자, 수정자는 user_id를 기준으로 하며, 만약 user_id가 나올 수 없는 경우 예를 들어서 org 등록과 같은 경우에는 SYSTEM 이라고 작성한다
-
